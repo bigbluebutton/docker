@@ -1,5 +1,5 @@
 expressServer:
-  host: 0.0.0.0
+  host: "::"
 
 hocuspocusServer:
   host: 0.0.0.0

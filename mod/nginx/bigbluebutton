@@ -9,6 +9,7 @@ map $http_content_encoding $reject_br {
 server {
   # proxied from caddy
   listen 48081 proxy_protocol;
+  listen [::]:48081 proxy_protocol;
 
   # optional ports for other reverse proxies
   listen 48087 default_server;
@@ -16,6 +17,7 @@ server {
 
   # deprecated (will be removed)
   listen 48082 http2 proxy_protocol;
+  listen [::]:48082 http2 proxy_protocol;
 
   server_name _;
   access_log /dev/stdout;
@@ -88,6 +90,7 @@ upstream hasura {
 }
 server {
     listen 8185;
+    listen [::]:8185;
     
     # Mitigation for nginx2root and possible further http2 bugs
     http2 off;
