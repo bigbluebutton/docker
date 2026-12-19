@@ -10,7 +10,7 @@ export NODE_ENV=production
 export REDIS_HOST=redis
 export SERVER_DOMAIN=$DOMAIN
 export BEARER_AUTH=true
-export SERVER_BIND_IP=0.0.0.0
+export SERVER_BIND_IP=::
 
 cd /bbb-webhooks
 node app.js

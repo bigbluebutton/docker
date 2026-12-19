@@ -572,7 +572,13 @@ services:
 
 networks:
   bbb-net:
+    {{ if .Env.BBB_NET_IPV6_SUBNET }}
+    enable_ipv6: true
+    {{ end }}
     ipam:
       driver: default
       config:
         - subnet: "10.7.7.0/24"
+        {{ if .Env.BBB_NET_IPV6_SUBNET }}
+        - subnet: "{{ .Env.BBB_NET_IPV6_SUBNET }}"
+        {{ end }}

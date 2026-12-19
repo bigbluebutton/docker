@@ -1,6 +1,6 @@
 kurento: []
 redisHost: 10.7.7.5
-clientHost: 0.0.0.0
+clientHost: "::"
 recordingAdapter: bbb-webrtc-recorder
 
 
